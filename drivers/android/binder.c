@@ -5091,7 +5091,8 @@ retry:
 				   w->type == BINDER_WORK_TRANSACTION_ONEWAY_SPAM_SUSPECT)
 				cmd = BR_ONEWAY_SPAM_SUSPECT;
 			else if (w->type == BINDER_WORK_TRANSACTION_PENDING)
-				cmd = BR_TRANSACTION_PENDING_FROZEN;
+				/* Android 13 libbinder does not handle BR_TRANSACTION_PENDING_FROZEN */
+				cmd = BR_TRANSACTION_COMPLETE;
 			else
 				cmd = BR_TRANSACTION_COMPLETE;
 			binder_inner_proc_unlock(proc);
